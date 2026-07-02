@@ -1,0 +1,105 @@
+# =============================================================================
+# AMIS Climate Variable Definitions
+# =============================================================================
+# Defines all climate and environmental variables used in the platform.
+# Each entry specifies units, valid range, colorscale, and data source mapping.
+
+variables:
+  sst:
+    label: "Sea Surface Temperature"
+    short_label: "SST"
+    units: "°C"
+    valid_range: [-2.0, 35.0]
+    arctic_typical_range: [-2.0, 12.0]
+    colorscale: "RdYlBu_r"
+    source: "noaa_oisst"
+    source_variable: "sst"
+    description: >
+      Daily optimum interpolation sea surface temperature at 0.25° resolution.
+      Derived from satellite infrared and in situ observations.
+
+  sst_anomaly:
+    label: "SST Anomaly"
+    short_label: "SST Anom."
+    units: "°C"
+    valid_range: [-6.0, 6.0]
+    colorscale: "RdBu_r"
+    source: "noaa_oisst"
+    source_variable: "anom"
+    description: >
+      Departure from the 1991–2020 climatological mean (WMO standard normal period).
+      Positive values indicate anomalous warming relative to historical baseline.
+
+  ice_concentration:
+    label: "Sea Ice Concentration"
+    short_label: "Ice Conc."
+    units: "%"
+    valid_range: [0.0, 100.0]
+    colorscale: "Blues"
+    source: "nsidc_sea_ice"
+    source_variable: "concentration"
+    description: >
+      Fraction of ocean area covered by sea ice from passive microwave sensors.
+      15% threshold typically used to define ice edge.
+
+  ice_extent:
+    label: "Sea Ice Extent"
+    short_label: "Ice Extent"
+    units: "million km²"
+    valid_range: [0.0, 16.0]
+    colorscale: "Blues"
+    source: "nsidc_sea_ice"
+    source_variable: "extent"
+    description: >
+      Total ocean area with ice concentration ≥ 15%.
+      Standard metric reported in the Sea Ice Index.
+
+  depth:
+    label: "Ocean Depth"
+    short_label: "Depth"
+    units: "m"
+    valid_range: [0.0, 6000.0]
+    colorscale: "Blues_r"
+    source: "etopo"
+    source_variable: "elevation"
+    description: >
+      Seafloor bathymetry from ETOPO1 or GEBCO. Negative values indicate depth below sea level.
+      Used as a static covariate in species distribution models.
+
+  sst_trend:
+    label: "SST Warming Trend"
+    short_label: "SST Trend"
+    units: "°C/decade"
+    valid_range: [-2.0, 4.0]
+    colorscale: "RdYlBu_r"
+    source: "derived"
+    source_variable: null
+    description: >
+      Linear trend in annual mean SST calculated over a user-specified period.
+      Positive values indicate warming; negative values indicate cooling.
+
+  cpue:
+    label: "Catch Per Unit Effort"
+    short_label: "CPUE"
+    units: "kg/km²"
+    valid_range: [0.0, null]
+    colorscale: "YlOrRd"
+    source: "noaa_afsc"
+    source_variable: "cpue_kg_km2"
+    description: >
+      Standardized index of fish abundance from bottom trawl surveys.
+      Units are kilograms per square kilometer swept area.
+
+# Groupings for UI dropdowns
+variable_groups:
+  climate:
+    label: "Climate Variables"
+    variables: ["sst", "sst_anomaly", "ice_concentration", "ice_extent", "sst_trend"]
+
+  bathymetric:
+    label: "Bathymetry"
+    variables: ["depth"]
+
+  fisheries:
+    label: "Fisheries"
+    variables: ["cpue"]

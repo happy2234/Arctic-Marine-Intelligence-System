@@ -1,0 +1,103 @@
+# =============================================================================
+# AMIS Species Catalog
+# =============================================================================
+# Defines species covered by the fisheries survey module.
+# AFSC codes reference the NOAA Alaska Fisheries Science Center survey database.
+# Each entry provides common name, scientific name, AFSC species code,
+# ecological guild, and primary survey regions.
+
+species:
+  - common_name: "Walleye Pollock"
+    scientific_name: "Gadus chalcogrammus"
+    afsc_code: 21740
+    family: "Gadidae"
+    guild: "pelagic_demersal"
+    surveys: ["EBS", "NBS", "GOA", "AI"]
+    notes: "Most commercially important species in the Bering Sea by biomass."
+
+  - common_name: "Pacific Cod"
+    scientific_name: "Gadus macrocephalus"
+    afsc_code: 21720
+    family: "Gadidae"
+    guild: "demersal"
+    surveys: ["EBS", "NBS", "GOA", "AI"]
+    notes: "Strong cold-water association; responds sensitively to warming."
+
+  - common_name: "Arctic Cod"
+    scientific_name: "Boreogadus saida"
+    afsc_code: 21725
+    family: "Gadidae"
+    guild: "sympagic_demersal"   # Associated with sea ice underside
+    surveys: ["NBS"]
+    notes: "Key prey item in Arctic food webs; strongly ice-associated."
+
+  - common_name: "Saffron Cod"
+    scientific_name: "Eleginus gracilis"
+    afsc_code: 21735
+    family: "Gadidae"
+    guild: "demersal"
+    surveys: ["NBS", "EBS"]
+    notes: "Cold-water nearshore species; indicator of Arctic conditions."
+
+  - common_name: "Pacific Halibut"
+    scientific_name: "Hippoglossus stenolepis"
+    afsc_code: 10120
+    family: "Pleuronectidae"
+    guild: "demersal"
+    surveys: ["EBS", "GOA", "AI"]
+    notes: "Managed by the International Pacific Halibut Commission (IPHC)."
+
+  - common_name: "Yellowfin Sole"
+    scientific_name: "Limanda aspera"
+    afsc_code: 10210
+    family: "Pleuronectidae"
+    guild: "demersal"
+    surveys: ["EBS", "NBS"]
+    notes: "Highly abundant Eastern Bering Sea flatfish."
+
+  - common_name: "Alaska Plaice"
+    scientific_name: "Pleuronectes quadrituberculatus"
+    afsc_code: 10261
+    family: "Pleuronectidae"
+    guild: "demersal"
+    surveys: ["EBS", "NBS"]
+    notes: "Cold-adapted flatfish; range expansion documented northward."
+
+  - common_name: "Greenland Turbot"
+    scientific_name: "Reinhardtius hippoglossoides"
+    afsc_code: 10115
+    family: "Pleuronectidae"
+    guild: "demersal"
+    surveys: ["EBS", "AI"]
+    notes: "Deep-water flatfish; important commercial fishery."
+
+  - common_name: "Snow Crab"
+    scientific_name: "Chionoecetes opilio"
+    afsc_code: 68560
+    family: "Oregoniidae"
+    guild: "benthic_invertebrate"
+    surveys: ["EBS", "NBS"]
+    notes: "Critical to Bering Sea ecosystem; catastrophic decline documented 2021-2022."
+
+  - common_name: "Red King Crab"
+    scientific_name: "Paralithodes camtschaticus"
+    afsc_code: 69322
+    family: "Lithodidae"
+    guild: "benthic_invertebrate"
+    surveys: ["EBS"]
+    notes: "High commercial value; stock collapse led to fishery closure."
+
+  - common_name: "Pacific Salmon (all species)"
+    scientific_name: "Oncorhynchus spp."
+    afsc_code: 23000
+    family: "Salmonidae"
+    guild: "anadromous_pelagic"
+    surveys: ["EBS", "GOA"]
+    notes: "Aggregate of Chinook, Coho, Sockeye, Pink, Chum salmon."
+
+# Derived lists for UI dropdowns
+survey_regions:
+  EBS: "Eastern Bering Sea"
+  NBS: "Northern Bering Sea"
+  GOA: "Gulf of Alaska"
+  AI: "Aleutian Islands"

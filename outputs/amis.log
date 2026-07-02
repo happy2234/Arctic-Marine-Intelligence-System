@@ -1,0 +1,5 @@
+2026-07-02 18:37:49.318 | DEBUG    | src.utils.logging:setup_logging:107 — Logging configured successfully.
+2026-07-02 18:37:49.318 | INFO     | __main__:<module>:48 — Starting AMIS v0.1.0
+2026-07-02 18:38:29.074 | DEBUG    | src.utils.logging:setup_logging:107 — Logging configured successfully.
+2026-07-02 18:38:29.075 | INFO     | __main__:<module>:48 — Starting AMIS v0.1.0
+2026-07-02 18:38:29.338 | INFO     | __main__:build_app:124 — AMIS application assembled successfully.

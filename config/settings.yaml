@@ -1,0 +1,198 @@
+# =============================================================================
+# AMIS Global Settings
+# =============================================================================
+# All path values are relative to the project root unless otherwise noted.
+# Environment-specific overrides belong in .env (never committed to git).
+
+project:
+  name: "Arctic Marine Intelligence System"
+  short_name: "AMIS"
+  version: "0.2.0"
+  pipeline_version: "2.0"
+  description: "Scientific software platform for analyzing Arctic marine ecosystem changes"
+  author: "happy2234"
+  repository: "https://github.com/happy2234/Arctic-Marine-Intelligence-System"
+
+# ── Paths ─────────────────────────────────────────────────────────────────────
+paths:
+  data_raw: "data/raw"
+  data_raw_oisst: "data/raw/noaa/oisst"
+  data_raw_afsc: "data/raw/noaa/afsc"
+  data_raw_nsidc: "data/raw/nsidc"
+  data_processed: "data/processed"
+  data_external: "data/external"
+  models: "models"
+  outputs_figures: "outputs/figures"
+  outputs_datasets: "outputs/datasets"
+  outputs_reports: "outputs/reports"
+  outputs_provenance: "outputs/provenance"
+  notebooks: "notebooks"
+
+# ── Application ───────────────────────────────────────────────────────────────
+app:
+  host: "0.0.0.0"
+  port: 7860
+  share: false
+  debug: false
+  title: "AMIS — Arctic Marine Intelligence System"
+  theme: "dark"   # "dark" | "light"
+  favicon: null
+
+# ── Arctic Domain ─────────────────────────────────────────────────────────────
+domain:
+  # Bounding box for the broad Arctic study region (WGS84)
+  bbox:
+    lon_min: -180.0
+    lon_max: 180.0
+    lat_min: 55.0
+    lat_max: 90.0
+  crs: "EPSG:4326"
+  arctic_crs: "EPSG:3413"   # NSIDC Sea Ice Polar Stereographic North
+
+# ── Bering Sea Domain ─────────────────────────────────────────────────────────
+# Eastern Bering Sea — primary Phase 2 analysis domain.
+# All spatial subsetting must read from this section.
+# Never hardcode coordinates in source code.
+bering_sea:
+  name: "Eastern Bering Sea"
+  description: "NOAA AFSC primary survey region; Eastern Bering Sea shelf"
+  bbox:
+    lat_min: 52.0
+    lat_max: 66.0
+    lon_min: -180.0   # 180°W (PM180 convention)
+    lon_max: -155.0   # 155°W (PM180 convention)
+  # Reference: NOAA AFSC Eastern Bering Sea shelf survey coordinates
+  # Equivalent in 0–360° convention: lon_min=180.0, lon_max=205.0
+
+# ── Data Download Configuration ───────────────────────────────────────────────
+download:
+  # Number of retry attempts for failed HTTP requests
+  max_retries: 3
+  # Seconds between retry attempts (exponential backoff multiplier)
+  retry_backoff_seconds: 5
+  # HTTP request timeout in seconds
+  timeout_seconds: 120
+  # Whether to show tqdm progress bars
+  show_progress: true
+  # Chunk size for streaming downloads (bytes)
+  chunk_size_bytes: 65536   # 64 KB
+  # Minimum valid file size — files smaller than this are re-downloaded
+  min_file_size_bytes: 10000   # 10 KB
+  # Years to process in the Phase 2 multi-year analysis
+  benchmark_years: [1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2023]
+
+# ── Data Sources ──────────────────────────────────────────────────────────────
+data_sources:
+  noaa_oisst:
+    name: "NOAA OISST v2.1"
+    version: "2.1"
+    description: "Optimum Interpolation Sea Surface Temperature, AVHRR-only, final product"
+    provider: "NOAA National Centers for Environmental Information (NCEI)"
+    official_website: "https://www.ncei.noaa.gov/products/optimum-interpolation-sst"
+    erddap_base_url: "https://coastwatch.pfeg.noaa.gov/erddap/griddap"
+    dataset_id: "ncdcOisst21Agg_LonPM180"
+    temporal_resolution: "daily"
+    spatial_resolution_deg: 0.25
+    variables: ["sst", "anom", "err", "ice"]
+    temporal_range: ["1981-09-01", null]   # null = present
+    license: "US Government public domain; no restrictions on use"
+    citation: "Huang, B., et al. (2021). Improvements of the Daily Optimum Interpolation Sea Surface Temperature (DOISST) Version 2.1. J. Climate, 34, 2923-2939. https://doi.org/10.1175/JCLI-D-20-0166.1"
+    doi: "10.1175/JCLI-D-20-0166.1"
+    enabled: true
+
+  noaa_afsc:
+    name: "NOAA AFSC Bottom Trawl Survey"
+    version: "2024"
+    description: "Alaska Fisheries Science Center groundfish bottom trawl survey catch records"
+    provider: "NOAA Alaska Fisheries Science Center (AFSC)"
+    official_website: "https://www.fisheries.noaa.gov/contact/groundfish-assessment-program"
+    base_url: "https://apps-st.fisheries.noaa.gov/ods/foss/afsc_groundfish_survey/"
+    surveys: ["EBS", "NBS", "GOA", "AI"]
+    temporal_range: ["1982-01-01", null]
+    license: "US Government public domain"
+    citation: "NOAA AFSC Groundfish Assessment Program, Bottom Trawl Survey data, accessed via NOAA FOSS API."
+    doi: null
+    enabled: false   # Phase 3
+
+  nsidc_sea_ice:
+    name: "NSIDC Sea Ice Index v3"
+    version: "3.0"
+    description: "Sea ice extent and area from passive microwave satellite sensors"
+    provider: "National Snow and Ice Data Center (NSIDC)"
+    official_website: "https://nsidc.org/data/g02135"
+    base_url: "https://noaadata.apps.nsidc.org/NOAA/G02135/"
+    temporal_resolution: "monthly"
+    spatial_resolution_km: 25
+    variables: ["extent", "area"]
+    temporal_range: ["1979-11-01", null]
+    license: "Creative Commons Attribution 4.0 (CC BY 4.0)"
+    citation: "Fetterer, F., et al. (2017, updated daily). Sea Ice Index, Version 3. NSIDC. https://doi.org/10.7265/N5K072F8"
+    doi: "10.7265/N5K072F8"
+    enabled: false   # Phase 3
+
+# ── Analysis Parameters ───────────────────────────────────────────────────────
+analysis:
+  default_year_range: [2000, 2023]
+  default_forecast_year: 2025
+  trend_method: "linear"          # "linear" | "theil_sen"
+  anomaly_baseline: [1991, 2020]  # WMO standard climate normal period
+  smoothing_window_days: 7
+  significance_alpha: 0.05        # significance level for trend tests
+
+# ── Machine Learning ──────────────────────────────────────────────────────────
+models:
+  default_model: "random_forest"
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 12
+    min_samples_split: 5
+    min_samples_leaf: 2
+    n_jobs: -1
+
+  xgboost:
+    n_estimators: 200
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+    n_jobs: -1
+    tree_method: "hist"
+
+# ── Features ──────────────────────────────────────────────────────────────────
+features:
+  input:
+    - "sst"
+    - "sst_anomaly"
+    - "ice_concentration"
+    - "depth"
+    - "latitude"
+    - "longitude"
+    - "month"
+    - "year"
+    - "sst_lag_1"
+    - "sst_lag_3"
+    - "sst_lag_6"
+  target_presence: "species_presence"
+  target_abundance: "cpue_kg_km2"
+
+# ── Visualization ─────────────────────────────────────────────────────────────
+visualization:
+  map_center: [59.0, -167.5]   # Bering Sea center
+  map_zoom: 4
+  colorscale_sst: "RdYlBu_r"
+  colorscale_ice: "Blues"
+  colorscale_anomaly: "RdBu_r"
+  figure_dpi: 150
+  figure_width_px: 1200
+  figure_height_px: 700
+  figure_format: "png"
+  plotly_template: "plotly_dark"
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  config_file: "config/logging.yaml"

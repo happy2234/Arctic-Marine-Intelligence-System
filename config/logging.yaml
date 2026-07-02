@@ -1,0 +1,33 @@
+# =============================================================================
+# AMIS Logging Configuration
+# =============================================================================
+# Uses loguru for structured logging. This file is read by src/utils/logging.py.
+
+version: 1
+
+loguru:
+  handlers:
+    - sink: "stderr"
+      level: "INFO"
+      format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> — <level>{message}</level>"
+      colorize: true
+      backtrace: true
+      diagnose: true
+
+    - sink: "outputs/amis.log"
+      level: "DEBUG"
+      format: "{time:YYYY-MM-DD HH:mm:ss.SSS} | {level: <8} | {name}:{function}:{line} — {message}"
+      rotation: "10 MB"
+      retention: "30 days"
+      compression: "zip"
+      colorize: false
+      backtrace: true
+      diagnose: false   # Do not log variable values to file (data privacy)
+
+  # Module-level overrides
+  module_levels:
+    "gradio": "WARNING"
+    "httpx": "WARNING"
+    "urllib3": "WARNING"
+    "matplotlib": "WARNING"
+    "fiona": "WARNING"
